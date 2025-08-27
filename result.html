@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>result decleration </title>
+</head>
+<body>
+    <p1>Enter the marks obtained in the exam</p1><br><br>
+
+    <input id="eng" type="text"placeholder="english">  english marks obtained out of 100</input><br><br>
+    <input id="sci" type="text"placeholder="scinece">  science marks obtained out of 100</input><br><br>
+    <input id="mat" type="text"placeholder="maths">  maths marks obtained out of 100</input><br><br>
+
+    <button onclick="passfail()">check pass or fail</button>
+    <div id="result"></div>
+
+    <script>
+        function passfail(){
+            const e=document.getElementById("eng").value;
+            const s=document.getElementById("sci").value;
+            const m=document.getElementById("mat").value;
+
+           fetch("http://localhost:4000/result?e="+e+"&s="+s+"&m="+m).then (function (response){
+            response.text().then (function (ans1){
+                document.getElementById("result").innerHTML=ans1;
+            })
+           })
+        }
+    </script>
+</body>
+</html>
